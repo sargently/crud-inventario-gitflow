@@ -40,6 +40,10 @@ function createApp({ dataFile = path.join(__dirname, '..', 'data', 'products.jso
             const updated = store.update(id, value);
             return updated ? send(res, 200, updated) : send(res, 404, { error: 'Producto no encontrado' });
           }
+          // DELETE
+          if (req.method === 'DELETE') {
+            return store.remove(id) ? send(res, 204) : send(res, 404, { error: 'Producto no encontrado' });
+          }
         }
         return send(res, 405, { error: 'Método no permitido' });
       }
