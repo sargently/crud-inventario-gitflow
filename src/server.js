@@ -33,6 +33,13 @@ function createApp({ dataFile = path.join(__dirname, '..', 'data', 'products.jso
             const product = store.get(id);
             return product ? send(res, 200, product) : send(res, 404, { error: 'Producto no encontrado' });
           }
+          // UPDATE
+          if (req.method === 'PUT') {
+            const { errors, value } = validateProduct(await readJson(req));
+            if (errors.length) return send(res, 400, { errors });
+            const updated = store.update(id, value);
+            return updated ? send(res, 200, updated) : send(res, 404, { error: 'Producto no encontrado' });
+          }
         }
         return send(res, 405, { error: 'Método no permitido' });
       }
