@@ -4,6 +4,7 @@ const path = require('node:path');
 const { ProductStore } = require('./store');
 const { validateProduct } = require('./validate');
 const { send, readJson } = require('./http-utils');
+const { serveStatic } = require('./static');
 
 function createApp({ dataFile = path.join(__dirname, '..', 'data', 'products.json') } = {}) {
   const store = new ProductStore(dataFile);
@@ -47,6 +48,7 @@ function createApp({ dataFile = path.join(__dirname, '..', 'data', 'products.jso
         }
         return send(res, 405, { error: 'Método no permitido' });
       }
+      if (serveStatic(req, res, url.pathname)) return;
       return send(res, 404, { error: 'No encontrado' });
     } catch (err) {
       return send(res, 400, { error: err.message });
