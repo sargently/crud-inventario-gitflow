@@ -46,6 +46,15 @@ class ProductStore {
   get(id) {
     return this.#items.find((p) => p.id === id) || null;
   }
+
+  update(id, data) {
+    const index = this.#items.findIndex((p) => p.id === id);
+    if (index === -1) return null;
+    const current = this.#items[index];
+    this.#items[index] = { ...current, ...data, id, createdAt: current.createdAt, updatedAt: new Date().toISOString() };
+    this.#save();
+    return this.#items[index];
+  }
 }
 
 module.exports = { ProductStore };
