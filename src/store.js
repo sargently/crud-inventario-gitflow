@@ -33,6 +33,19 @@ class ProductStore {
     this.#save();
     return product;
   }
+
+  /** Lista productos; `q` filtra por nombre o categoría (sin distinguir mayúsculas). */
+  list({ q } = {}) {
+    const term = (q || '').trim().toLowerCase();
+    if (!term) return [...this.#items];
+    return this.#items.filter(
+      (p) => p.name.toLowerCase().includes(term) || p.category.toLowerCase().includes(term),
+    );
+  }
+
+  get(id) {
+    return this.#items.find((p) => p.id === id) || null;
+  }
 }
 
 module.exports = { ProductStore };
