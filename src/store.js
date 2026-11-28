@@ -55,6 +55,14 @@ class ProductStore {
     this.#save();
     return this.#items[index];
   }
+
+  remove(id) {
+    const index = this.#items.findIndex((p) => p.id === id);
+    if (index === -1) return false;
+    this.#items.splice(index, 1);
+    this.#save();
+    return true;
+  }
 }
 
 module.exports = { ProductStore };
