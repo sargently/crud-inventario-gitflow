@@ -13,12 +13,26 @@ function createApp({ dataFile = path.join(__dirname, '..', 'data', 'products.jso
     const parts = url.pathname.split('/').filter(Boolean);
 
     try {
-      if (parts[0] === 'api' && parts[1] === 'products' && parts.length === 2) {
-        // CREATE
-        if (req.method === 'POST') {
-          const { errors, value } = validateProduct(await readJson(req));
-          if (errors.length) return send(res, 400, { errors });
-          return send(res, 201, store.create(value));
+      if (parts[0] === 'api' && parts[1] === 'products') {
+        const id = parts[2];
+
+        if (parts.length === 2) {
+          // READ (lista, con filtro opcional ?q=)
+          if (req.method === 'GET') return send(res, 200, store.list({ q: url.searchParams.get('q') }));
+          // CREATE
+          if (req.method === 'POST') {
+            const { errors, value } = validateProduct(await readJson(req));
+            if (errors.length) return send(res, 400, { errors });
+            return send(res, 201, store.create(value));
+          }
+        }
+
+        if (parts.length === 3) {
+          // READ (uno)
+          if (req.method === 'GET') {
+            const product = store.get(id);
+            return product ? send(res, 200, product) : send(res, 404, { error: 'Producto no encontrado' });
+          }
         }
         return send(res, 405, { error: 'Método no permitido' });
       }
